@@ -203,7 +203,7 @@
 
         <div class="controls">
           <button class="button primary" type="submit">Проверить заполнение</button>
-          <button class="button secondary" type="reset">Сбросить ответы</button>
+          <button class="button secondary" id="clear" type="button">Сбросить ответы</button>
         </div>
         <p class="status" id="status" role="status"></p>
         <p class="note">В режиме согласования ответы остаются в текущей вкладке.</p>
@@ -281,17 +281,16 @@
       status.textContent = 'Все обязательные вопросы заполнены.';
     });
 
-    form.addEventListener('reset', () => {
-      queueMicrotask(() => {
-        requiredGroups.forEach(group => {
-          setError(group, false);
-          syncOther(group);
-          const limit = group.querySelector('.limit');
-          if (limit) limit.textContent = '';
-        });
-        status.removeAttribute('data-state');
-        status.textContent = 'Поля очищены.';
+    document.querySelector('#clear').addEventListener('click', () => {
+      form.reset();
+      requiredGroups.forEach(group => {
+        setError(group, false);
+        syncOther(group);
+        const limit = group.querySelector('.limit');
+        if (limit) limit.textContent = '';
       });
+      status.removeAttribute('data-state');
+      status.textContent = 'Поля очищены.';
     });
   </script>
 </body>
