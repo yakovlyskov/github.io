@@ -58,6 +58,7 @@
     .option input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--accent); }
     .option input:focus-visible { outline: none; }
     textarea, input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid #d5cfcc; border-radius: 11px; background: #fff; color: var(--text); }
+    .text-answer { margin-top: 9px; }
     textarea { min-height: 104px; resize: vertical; }
     textarea::placeholder { color: #716b67; }
     .note { margin: 6px 0 0; color: var(--muted); font-size: .82rem; }
@@ -106,23 +107,39 @@
         <h1>AI в работе продакта</h1>
         <p class="lead">Готовим две встречи с внешним спикером. На Discovery разберём, как AI помогает исследовать проблемы и принимать решения, а на Delivery — как помогает доводить решения до запуска. Ответы помогут выбрать темы и рабочие кейсы.</p>
         <nav class="guide" aria-label="Разделы анкеты">
+          <a href="#profile">Должность и продукт</a>
           <a href="#practice">Ваш опыт</a>
           <a href="#topics">Темы двух встреч</a>
           <a href="#priorities">Приоритеты и барьеры</a>
+          <a href="#interview">Интервью</a>
         </nav>
       </aside>
 
       <form id="survey" novalidate>
+        <section class="card" id="profile" aria-labelledby="profile-title">
+          <h2 id="profile-title">Должность и продукт</h2>
+          <fieldset data-required>
+            <legend><label for="job-title">1. Ваша должность</label></legend>
+            <input class="text-answer" id="job-title" name="job-title" type="text" required maxlength="120" placeholder="Например, продакт-менеджер" aria-describedby="job-title-error">
+            <p class="error" id="job-title-error" hidden>Укажите вашу должность.</p>
+          </fieldset>
+          <fieldset data-required>
+            <legend><label for="product">2. С каким продуктом вы работаете?</label></legend>
+            <input class="text-answer" id="product" name="product" type="text" required maxlength="160" placeholder="Например, накопительные счета" aria-describedby="product-error">
+            <p class="error" id="product-error" hidden>Укажите продукт, с которым работаете.</p>
+          </fieldset>
+        </section>
+
         <section class="card" id="practice" aria-labelledby="practice-title">
           <h2 id="practice-title">Ваш опыт</h2>
           <fieldset>
-            <legend><label for="case">1. Вспомните одну недавнюю рабочую задачу, которую хотелось бы разобрать со спикером. <span class="optional">Необязательно</span></label></legend>
+            <legend><label for="case">3. Вспомните одну недавнюю рабочую задачу, которую хотелось бы разобрать со спикером. <span class="optional">Необязательно</span></label></legend>
             <p class="hint" id="case-hint">Что нужно было сделать или решить? На каком шаге было сложнее всего? Если пробовали AI, что получилось?</p>
             <textarea id="case" name="case" maxlength="600" aria-describedby="case-hint case-note" placeholder="Опишите один случай в двух-трёх предложениях"></textarea>
             <p class="note" id="case-note">Опишите задачу в общих чертах, без клиентских данных и внутренних цифр.</p>
           </fieldset>
           <fieldset data-required aria-describedby="frequency-error">
-            <legend>2. Сколько дней за последние 4 недели вы использовали AI для рабочих задач?</legend>
+            <legend>4. Сколько дней за последние 4 недели вы использовали AI для рабочих задач?</legend>
             <div class="options">
               <label class="option"><input type="radio" name="frequency" value="16-plus" required> 16 дней и больше</label>
               <label class="option"><input type="radio" name="frequency" value="4-to-15"> 4–15 дней</label>
@@ -136,7 +153,7 @@
         <section class="card" id="topics" aria-labelledby="topics-title">
           <h2 id="topics-title">Темы двух встреч</h2>
           <fieldset data-required data-max="2" aria-describedby="decision-hint decision-error">
-            <legend>3. Discovery. В каких задачах до принятия решения вам полезнее всего увидеть работу с AI?</legend>
+            <legend>5. Discovery. В каких задачах до принятия решения вам полезнее всего увидеть работу с AI?</legend>
             <p class="hint" id="decision-hint">Выберите до двух задач, которые актуальны для вас.</p>
             <div class="options">
               <label class="option"><input type="checkbox" name="decision" value="framing"><span><strong>Постановка задачи.</strong> Превратить расплывчатый запрос в вопросы для исследования и выбрать, кого изучать.</span></label>
@@ -159,7 +176,7 @@
             <p class="error" id="decision-error" hidden>Выберите тему или отметьте, что запроса сейчас нет.</p>
           </fieldset>
           <fieldset data-required data-max="2" aria-describedby="delivery-hint delivery-error">
-            <legend>4. Delivery. В каких задачах по реализации решения вам полезнее всего увидеть работу с AI?</legend>
+            <legend>6. Delivery. В каких задачах по реализации решения вам полезнее всего увидеть работу с AI?</legend>
             <p class="hint" id="delivery-hint">Выберите до двух задач, которые актуальны для вас.</p>
             <div class="options">
               <label class="option"><input type="checkbox" name="delivery" value="requirements"><span><strong>Требования.</strong> Перевести решение в пользовательские сценарии, ограничения и критерии приёмки.</span></label>
@@ -187,7 +204,7 @@
         <section class="card" id="priorities" aria-labelledby="priorities-title">
           <h2 id="priorities-title">Приоритеты и барьеры</h2>
           <fieldset data-required aria-describedby="priority-error">
-            <legend>5. Если ближайшая встреча будет только одна, какая полезнее вам сейчас?</legend>
+            <legend>7. Если ближайшая встреча будет только одна, какая полезнее вам сейчас?</legend>
             <div class="options">
               <label class="option"><input type="radio" name="priority" value="decision" required> Discovery — как принимать продуктовые решения с помощью AI</label>
               <label class="option"><input type="radio" name="priority" value="delivery"> Delivery — как реализовывать продуктовые решения с помощью AI</label>
@@ -197,7 +214,7 @@
             <p class="error" id="priority-error" hidden>Выберите один вариант.</p>
           </fieldset>
           <fieldset data-required data-max="2" aria-describedby="barriers-hint barriers-error">
-            <legend>6. Что сейчас сильнее всего мешает вам применять AI в работе?</legend>
+            <legend>8. Что сейчас сильнее всего мешает вам применять AI в работе?</legend>
             <p class="hint" id="barriers-hint">Выберите до двух вариантов.</p>
             <div class="options">
               <label class="option"><input type="checkbox" name="barriers" value="use-cases"> Сложно понять, в каких задачах он даст ощутимую пользу</label>
@@ -212,6 +229,15 @@
             <label class="other" hidden>Какая причина? <span class="optional">Необязательно</span><input name="barriers-other" type="text" maxlength="180" disabled></label>
             <p class="limit" role="status"></p>
             <p class="error" id="barriers-error" hidden>Выберите вариант или отметьте, что существенных барьеров нет.</p>
+          </fieldset>
+        </section>
+
+        <section class="card" id="interview" aria-labelledby="interview-title">
+          <h2 id="interview-title">Короткое интервью</h2>
+          <fieldset>
+            <legend><label for="telegram">9. Ваш ник в Telegram <span class="optional">Необязательно</span></label></legend>
+            <p class="hint" id="telegram-hint">Оставьте ник, если готовы к интервью на 10–15 минут. Мы можем написать вам, чтобы договориться о времени и задать несколько вопросов о вашем опыте.</p>
+            <input id="telegram" name="telegram" type="text" maxlength="100" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="telegram-hint">
           </fieldset>
         </section>
 
@@ -231,8 +257,12 @@
     const status = document.querySelector('#status');
     const requiredGroups = [...form.querySelectorAll('[data-required]')];
 
-    function choices(group) {
-      return [...group.querySelectorAll('input[type="radio"], input[type="checkbox"]')];
+    function responseInputs(group) {
+      return [...group.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="text"][required]')];
+    }
+
+    function hasAnswer(input) {
+      return input.type === 'text' ? Boolean(input.value.trim()) : input.checked;
     }
 
     function syncDetails(group) {
@@ -251,11 +281,18 @@
 
     function setError(group, show) {
       group.querySelector('.error').hidden = !show;
-      choices(group).forEach(choice => {
-        if (show) choice.setAttribute('aria-invalid', 'true');
-        else choice.removeAttribute('aria-invalid');
+      responseInputs(group).forEach(input => {
+        if (show) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
       });
     }
+
+    form.addEventListener('input', event => {
+      const input = event.target;
+      if (!input.matches('input[type="text"][required]')) return;
+      status.textContent = '';
+      if (hasAnswer(input)) setError(input.closest('[data-required]'), false);
+    });
 
     form.addEventListener('change', event => {
       const choice = event.target;
@@ -264,7 +301,7 @@
 
       status.textContent = '';
       if (group.dataset.max) {
-        const all = choices(group);
+        const all = responseInputs(group);
         const limit = group.querySelector('.limit');
         const exclusive = group.querySelector('[data-exclusive]');
         const max = Number(group.dataset.max);
@@ -281,20 +318,20 @@
         }
         syncDetails(group);
       }
-      if (choices(group).some(option => option.checked)) setError(group, false);
+      if (responseInputs(group).some(hasAnswer)) setError(group, false);
     });
 
     form.addEventListener('submit', event => {
       event.preventDefault();
       const incomplete = requiredGroups.filter(group => {
-        const missing = !choices(group).some(option => option.checked);
+        const missing = !responseInputs(group).some(hasAnswer);
         setError(group, missing);
         return missing;
       });
       if (incomplete.length) {
         status.dataset.state = 'error';
         status.textContent = 'Ответьте на отмеченные вопросы.';
-        choices(incomplete[0])[0].focus();
+        responseInputs(incomplete[0])[0].focus();
         return;
       }
       status.dataset.state = 'ok';
