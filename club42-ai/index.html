@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Анкета Клуба 42 о том, какие задачи продакт-менеджеров стоит разобрать на встречах про AI.">
+  <meta name="theme-color" content="#f6f5f3">
+  <title>AI в работе продакта — Клуб 42</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f5f3;
+      --surface: #fff;
+      --text: #191818;
+      --muted: #605c5a;
+      --line: #e8e4e1;
+      --accent: #c92a1f;
+      --accent-hover: #ad2018;
+      --accent-soft: #fff2ef;
+      --radius: 22px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--background); }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1080px; margin: auto; padding: 0 28px; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; gap: 10px; align-items: center; font-size: .95rem; font-weight: 720; }
+    .monogram { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 850; letter-spacing: -.05em; }
+    .mode { margin: 0; color: var(--muted); font-size: .875rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.6fr); align-items: start; gap: clamp(24px, 5vw, 72px); padding-block: 48px 56px; }
+    .intro { position: sticky; top: 28px; }
+    .eyebrow { margin: 0 0 13px; font-size: .875rem; font-weight: 750; color: var(--accent); }
+    h1 { margin: 0 0 18px; font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.064em; text-wrap: balance; }
+    .lead { max-width: 36ch; color: var(--muted); }
+    .guide { display: grid; gap: 3px; margin: 28px 0 0; padding: 17px 0 0; border-top: 1px solid var(--line); }
+    .guide a { padding: 7px 0; color: var(--text); text-decoration-color: #b7aba6; text-underline-offset: 4px; width: fit-content; }
+    .guide a:hover { color: var(--accent); }
+    .card { position: relative; margin-bottom: 15px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); scroll-margin-top: 16px; }
+    h2 { margin: 0 0 22px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.03em; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    fieldset + fieldset { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    legend { float: left; width: 100%; padding: 0; font-weight: 735; line-height: 1.35; }
+    legend + * { clear: both; }
+    .optional { color: var(--muted); font-weight: 400; font-size: .875rem; }
+    .hint { margin: 6px 0 11px; color: var(--muted); font-size: .875rem; }
+    .options { display: grid; gap: 7px; margin-top: 10px; }
+    .option { display: flex; align-items: flex-start; gap: 10px; min-height: 43px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; font-size: .94rem; cursor: pointer; }
+    .option:hover { border-color: #c9c0bc; }
+    .option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .option:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .option input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--accent); }
+    .option input:focus-visible { outline: none; }
+    textarea, .other input { width: 100%; padding: 10px 12px; border: 1px solid #d5cfcc; border-radius: 11px; background: #fff; color: var(--text); }
+    textarea { min-height: 104px; resize: vertical; }
+    textarea::placeholder { color: #716b67; }
+    .note { margin: 6px 0 0; color: var(--muted); font-size: .82rem; }
+    .other { display: grid; gap: 4px; margin-top: 8px; font-size: .875rem; }
+    .limit { min-height: 1.35em; margin: 5px 0 0; color: var(--accent); font-size: .875rem; }
+    .limit:empty { display: none; }
+    .error { margin: 6px 0 0; color: var(--accent); font-size: .875rem; font-weight: 650; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .button { min-height: 46px; padding: 10px 16px; border: 1px solid transparent; border-radius: 11px; font-size: .93rem; font-weight: 720; }
+    .primary { color: #fff; background: var(--accent); }
+    .primary:hover { background: var(--accent-hover); }
+    .secondary { color: var(--text); border-color: #d7ceca; background: transparent; }
+    .secondary:hover { background: #eeeae7; }
+    .status { margin: 9px 0 0; font-size: .9rem; }
+    .status:empty { display: none; }
+    .status[data-state="error"] { color: var(--accent); }
+    .status[data-state="ok"] { color: #165f35; }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 26px; }
+      .intro { position: static; }
+      .lead { max-width: 54ch; }
+      .guide { display: none; }
+    }
+    @media (max-width: 450px) {
+      .wrap { padding-inline: 14px; }
+      .masthead { padding-block: 13px; }
+      .monogram { width: 34px; height: 34px; border-radius: 9px; }
+      .brand, .mode { font-size: .79rem; }
+      .card { padding: 18px 15px; border-radius: 17px; }
+      h1 { font-size: 2.45rem; }
+      h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand"><span class="monogram" aria-hidden="true">42</span> Клуб 42 · Альфа-Банк</div>
+      <p class="mode">Версия для согласования</p>
+    </header>
+
+    <main class="layout">
+      <aside class="intro">
+        <p class="eyebrow">Опрос для продактов · 3–4 минуты</p>
+        <h1>AI в работе продакта</h1>
+        <p class="lead">Готовим две встречи с внешним спикером. На первой разберём, как AI помогает принимать продуктовые решения, на второй — как помогает воплощать их. Ответы помогут выбрать темы и рабочие кейсы для разбора.</p>
+        <nav class="guide" aria-label="Разделы анкеты">
+          <a href="#practice">Ваш опыт</a>
+          <a href="#topics">Темы двух встреч</a>
+          <a href="#priorities">Приоритеты и барьеры</a>
+        </nav>
+      </aside>
+
+      <form id="survey" novalidate>
+        <section class="card" id="practice" aria-labelledby="practice-title">
+          <h2 id="practice-title">Ваш опыт</h2>
+          <fieldset>
+            <legend><label for="case">1. Вспомните одну недавнюю рабочую задачу, которую хотелось бы разобрать со спикером. <span class="optional">Необязательно</span></label></legend>
+            <p class="hint" id="case-hint">Что нужно было сделать или решить? На каком шаге было сложнее всего? Если пробовали AI, что получилось?</p>
+            <textarea id="case" name="case" maxlength="600" aria-describedby="case-hint case-note" placeholder="Опишите один случай в двух-трёх предложениях"></textarea>
+            <p class="note" id="case-note">Опишите задачу в общих чертах, без клиентских данных и внутренних цифр.</p>
+          </fieldset>
+          <fieldset data-required aria-describedby="frequency-error">
+            <legend>2. Сколько дней за последние 4 недели вы использовали AI для рабочих задач?</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="frequency" value="16-plus" required> 16 дней и больше</label>
+              <label class="option"><input type="radio" name="frequency" value="4-to-15"> 4–15 дней</label>
+              <label class="option"><input type="radio" name="frequency" value="1-to-3"> 1–3 дня</label>
+              <label class="option"><input type="radio" name="frequency" value="never"> Ни одного дня</label>
+            </div>
+            <p class="error" id="frequency-error" hidden>Выберите один вариант.</p>
+          </fieldset>
+        </section>
+
+        <section class="card" id="topics" aria-labelledby="topics-title">
+          <h2 id="topics-title">Темы двух встреч</h2>
+          <fieldset data-required data-max="2" aria-describedby="decision-hint decision-error">
+            <legend>3. Принятие решений. В каких задачах вам полезнее всего увидеть работу с AI?</legend>
+            <p class="hint" id="decision-hint">Выберите до двух тем.</p>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="decision" value="research"> Собрать выводы из интервью, отзывов и обращений</label>
+              <label class="option"><input type="checkbox" name="decision" value="metrics"> Разобраться, почему изменилась метрика и что проверить</label>
+              <label class="option"><input type="checkbox" name="decision" value="opportunities"> Найти продуктовые возможности и сформулировать гипотезы</label>
+              <label class="option"><input type="checkbox" name="decision" value="priorities"> Сравнить гипотезы и решить, какую взять в работу</label>
+              <label class="option"><input type="checkbox" name="decision" value="testing"> Выбрать способ проверки гипотезы и критерий успеха</label>
+              <label class="option"><input type="checkbox" name="decision" value="review"> Проверить аргументы и допущения перед согласованием решения</label>
+              <label class="option"><input type="checkbox" name="decision" value="other" data-other> Другая задача</label>
+              <label class="option"><input type="checkbox" name="decision" value="none" data-exclusive> По этой встрече у меня сейчас нет запроса</label>
+            </div>
+            <label class="other" hidden>Какая задача? <span class="optional">Необязательно</span><input name="decision-other" type="text" maxlength="180" disabled></label>
+            <p class="limit" role="status"></p>
+            <p class="error" id="decision-error" hidden>Выберите тему или отметьте, что запроса сейчас нет.</p>
+          </fieldset>
+          <fieldset data-required data-max="2" aria-describedby="delivery-hint delivery-error">
+            <legend>4. Реализация решений. В каких задачах вам полезнее всего увидеть работу с AI?</legend>
+            <p class="hint" id="delivery-hint">Выберите до двух тем.</p>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="delivery" value="prototype"> Собрать интерактивный прототип по описанию идеи</label>
+              <label class="option"><input type="checkbox" name="delivery" value="requirements"> Перевести решение в требования, задачи и критерии приёмки</label>
+              <label class="option"><input type="checkbox" name="delivery" value="assets"> Сделать материалы для проверки гипотезы: лендинг, экран или опрос</label>
+              <label class="option"><input type="checkbox" name="delivery" value="analytics"> Подготовить SQL-запрос или скрипт для проверки данных</label>
+              <label class="option"><input type="checkbox" name="delivery" value="automation"> Автоматизировать повторяющийся процесс с помощью AI</label>
+              <label class="option"><input type="checkbox" name="delivery" value="qa"> Проверить прототип или другой результат AI перед передачей команде</label>
+              <label class="option"><input type="checkbox" name="delivery" value="other" data-other> Другая задача</label>
+              <label class="option"><input type="checkbox" name="delivery" value="none" data-exclusive> По этой встрече у меня сейчас нет запроса</label>
+            </div>
+            <label class="other" hidden>Какая задача? <span class="optional">Необязательно</span><input name="delivery-other" type="text" maxlength="180" disabled></label>
+            <p class="limit" role="status"></p>
+            <p class="error" id="delivery-error" hidden>Выберите тему или отметьте, что запроса сейчас нет.</p>
+          </fieldset>
+        </section>
+
+        <section class="card" id="priorities" aria-labelledby="priorities-title">
+          <h2 id="priorities-title">Приоритеты и барьеры</h2>
+          <fieldset data-required aria-describedby="priority-error">
+            <legend>5. Если ближайшая встреча будет только одна, какая полезнее вам сейчас?</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="priority" value="decision" required> Как принимать продуктовые решения с помощью AI</label>
+              <label class="option"><input type="radio" name="priority" value="delivery"> Как реализовывать продуктовые решения с помощью AI</label>
+              <label class="option"><input type="radio" name="priority" value="both"> Обе одинаково полезны</label>
+              <label class="option"><input type="radio" name="priority" value="neither"> Сейчас ни одна из двух</label>
+            </div>
+            <p class="error" id="priority-error" hidden>Выберите один вариант.</p>
+          </fieldset>
+          <fieldset data-required data-max="2" aria-describedby="barriers-hint barriers-error">
+            <legend>6. Что сейчас сильнее всего мешает вам применять AI в работе?</legend>
+            <p class="hint" id="barriers-hint">Выберите до двух вариантов.</p>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="barriers" value="use-cases"> Сложно понять, в каких задачах он даст ощутимую пользу</label>
+              <label class="option"><input type="checkbox" name="barriers" value="access"> Нет доступа к подходящим инструментам</label>
+              <label class="option"><input type="checkbox" name="barriers" value="data"> Есть ограничения на использование рабочих данных</label>
+              <label class="option"><input type="checkbox" name="barriers" value="workflow"> Не хватает навыка встроить AI в рабочий процесс</label>
+              <label class="option"><input type="checkbox" name="barriers" value="trust"> Сложно проверить качество результата</label>
+              <label class="option"><input type="checkbox" name="barriers" value="time"> Не хватает времени, чтобы разобраться и попробовать</label>
+              <label class="option"><input type="checkbox" name="barriers" value="other" data-other> Другая причина</label>
+              <label class="option"><input type="checkbox" name="barriers" value="none" data-exclusive> Существенных барьеров сейчас нет</label>
+            </div>
+            <label class="other" hidden>Какая причина? <span class="optional">Необязательно</span><input name="barriers-other" type="text" maxlength="180" disabled></label>
+            <p class="limit" role="status"></p>
+            <p class="error" id="barriers-error" hidden>Выберите вариант или отметьте, что существенных барьеров нет.</p>
+          </fieldset>
+        </section>
+
+        <div class="controls">
+          <button class="button primary" type="submit">Проверить заполнение</button>
+          <button class="button secondary" type="reset">Сбросить ответы</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="note">В режиме согласования ответы остаются в текущей вкладке.</p>
+        <noscript><p class="note">Для проверки заполнения включите JavaScript.</p></noscript>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const form = document.querySelector('#survey');
+    const status = document.querySelector('#status');
+    const requiredGroups = [...form.querySelectorAll('[data-required]')];
+
+    function choices(group) {
+      return [...group.querySelectorAll('input[type="radio"], input[type="checkbox"]')];
+    }
+
+    function syncOther(group) {
+      const other = group.querySelector('.other');
+      if (!other) return;
+      const isSelected = group.querySelector('[data-other]').checked;
+      other.hidden = !isSelected;
+      other.querySelector('input').disabled = !isSelected;
+    }
+
+    function setError(group, show) {
+      group.querySelector('.error').hidden = !show;
+      choices(group).forEach(choice => {
+        if (show) choice.setAttribute('aria-invalid', 'true');
+        else choice.removeAttribute('aria-invalid');
+      });
+    }
+
+    form.addEventListener('change', event => {
+      const choice = event.target;
+      const group = choice.closest('[data-required]');
+      if (!group || !choice.matches('input[type="radio"], input[type="checkbox"]')) return;
+
+      status.textContent = '';
+      if (group.dataset.max) {
+        const all = choices(group);
+        const limit = group.querySelector('.limit');
+        const exclusive = group.querySelector('[data-exclusive]');
+        const max = Number(group.dataset.max);
+        limit.textContent = '';
+
+        if (choice.checked && choice === exclusive) {
+          all.filter(option => option !== exclusive).forEach(option => { option.checked = false; });
+        } else if (choice.checked) {
+          exclusive.checked = false;
+          if (all.filter(option => option.checked).length > max) {
+            choice.checked = false;
+            limit.textContent = 'Чтобы выбрать другой вариант, сначала снимите одну отметку.';
+          }
+        }
+        syncOther(group);
+      }
+      if (choices(group).some(option => option.checked)) setError(group, false);
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const incomplete = requiredGroups.filter(group => {
+        const missing = !choices(group).some(option => option.checked);
+        setError(group, missing);
+        return missing;
+      });
+      if (incomplete.length) {
+        status.dataset.state = 'error';
+        status.textContent = 'Ответьте на отмеченные вопросы.';
+        choices(incomplete[0])[0].focus();
+        return;
+      }
+      status.dataset.state = 'ok';
+      status.textContent = 'Все обязательные вопросы заполнены.';
+    });
+
+    form.addEventListener('reset', () => {
+      queueMicrotask(() => {
+        requiredGroups.forEach(group => {
+          setError(group, false);
+          syncOther(group);
+          const limit = group.querySelector('.limit');
+          if (limit) limit.textContent = '';
+        });
+        status.removeAttribute('data-state');
+        status.textContent = 'Поля очищены.';
+      });
+    });
+  </script>
+</body>
+</html>
